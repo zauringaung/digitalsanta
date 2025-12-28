@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Digital Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --xmas-red: #D42426;
+            --xmas-dark: #1a0b0b;
+            --xmas-green: #165B33;
+            --xmas-gold: #FFD700;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+
+        body {
+            background: linear-gradient(135deg, var(--xmas-dark), var(--xmas-red));
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Snow Animation Container */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        /* Layout & Typography */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10; /* Above snow */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--xmas-gold);
+        }
+
+        .logo i { margin-right: 10px; }
+
+        .nav-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--xmas-gold);
+            color: var(--xmas-gold);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--xmas-gold);
+            color: var(--xmas-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Products Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: var(--xmas-gold);
+        }
+
+        /* Festive Card Decor */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--xmas-gold);
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--xmas-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .btn-buy {
+            display: inline-block;
+            background: var(--xmas-green);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            width: 100%;
+        }
+
+        .btn-buy:hover {
+            background: white;
+            color: var(--xmas-green);
+            box-shadow: 0 0 15px white;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: var(--xmas-gold);
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+            border: 1px solid var(--glass-border);
+            padding: 36px 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .contact-info {
+            color: #eee;
+        }
+
+        .contact-info h3 { color: var(--xmas-gold); margin-bottom: 8px; }
+        .contact-info p { margin-bottom: 8px; opacity: 0.95; }
+        .contact-info a { color: #fff; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.06); }
+
+        .contact-form input, .contact-form textarea, .contact-form button {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.02);
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .contact-form textarea { min-height: 120px; resize: vertical; }
+
+        .contact-form button {
+            background: var(--xmas-gold);
+            color: var(--xmas-dark);
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-note { font-size: 0.9rem; opacity: 0.8; margin-top: 8px; }
+
+        /* Decoration Image */
+        .santa-hat {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 2rem;
+            transform: rotate(20deg);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="snow-container"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-gift"></i> Digital<span style="color:red;">Santa</span>
+            </div>
+            <a href="#products" class="nav-btn">View All Deals</a>
+        </header>
+
+        <section class="hero">
+            <h1>Premium Digital Services</h1>
+            <p>Upgrade your digital life this holiday season with our verified services.</p><br>
+            <p>"ဒီကာလမှာ ကျွန်ုပ်တို့ရဲ့ဝန်ဆောင်မှုများနဲ့ သင့်ရဲ့ ဒစ်ဂျစ်တယ်လူနေမှုဘဝကို အဆင့်မြှင့်တင်လိုက်ပါ။"</p>
+        </section>
+
+        <section id="products" class="grid">
+            
+            <div class="card">
+                <i class="fa-solid fa-hat-santa santa-hat" style="color:red; text-shadow:none;"></i>
+                <div class="icon-box"><i class="fa-brands fa-telegram"></i></div>
+                <h3>Telegram Premium</h3>
+                <p>Unlock exclusive stickers, 4GB uploads, and faster downloads.</p>
+                <span class="price">52000 MMK / 3 mo</span>
+                <a href="https://t.me/jc6190" target="_blank" class="btn-buy">Subscribe Now</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fa-brands fa-cc-visa"></i></div>
+                <h3>Virtual VISA Card</h3>
+                <p>Secure international payments with our pre-paid virtual cards.</p>
+                <p>Reddot Pay, PEXX, Bybit, YPT, Wise</p>
+                <span class="price">150000 MMK / card</span>
+                <a href="https://t.me/jc6190" target="_blank" class="btn-buy">Get Card</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-robot"></i></div>
+                <h3>AI Premium Tools</h3>
+                <p>Access to ChatGPT Plus, Midjourney, and other generative AI tools.</p>
+                <span class="price">From $15.00</span>
+                <a href="https://t.me/jc6190" target="_blank" class="btn-buy">Explore Tools</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fa-brands fa-viber"></i></div>
+                <h3>Viber Plus Plan</h3>
+                <p>Ad-free experience, exclusive badges, and priority support.</p>
+                <span class="price">8000 MMK / mo</span>
+                <a href="https://t.me/jc6190" target="_blank" class="btn-buy">Upgrade</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fa-brands fa-meta"></i></div>
+                <h3>Meta Verify</h3>
+                <p>Get verified on Facebook & Instagram with proactive protection.</p>
+                <span class="price">$14.99 / mo</span>
+                <a href="https://t.me/jc6190" target="_blank" class="btn-buy">Verify Now</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Blue Mark Service</h3>
+                <p>Professional assistance for Twitter/X verification badges.</p>
+                <span class="price">Contact Us</span>
+                <a href="https://t.me/jc6190" target="_blank" class="btn-buy">Inquire</a>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-hashtag"></i></div>
+                <h3>Social Boost</h3>
+                <p>TikTok, YouTube, and LinkedIn premium service packages.</p>
+                <span class="price">Various Plans</span>
+                <a href="https://t.me/jc6190" target="_blank" class="btn-buy">View Plans</a>
+            </div>
+
+        </section>
+
+        <!-- Contact Info -->
+        <div class="container">
+            <section id="contact" class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Contact Us</h3>
+                        <p>Have a question <br>
+                          ဆက်သွယ်မေးမြန်နိုင်ပါတယ်။
+                        </p>
+                        <p><strong>Telegram:</strong> <a href="https://t.me/jc6190" target="_blank">@jc6190</a></p>
+                        <p><strong>Email:</strong> <a href="mailto:zawringaung@hotmail.com">zawringaung@hotmail.com</a></p>
+                        <p><strong>Phone:</strong> <a href="tel:+95 9789 883 264">09 789 883 264</a></p>
+                        <p class="contact-note">Support hours: 24/7 support hours. <br>
+                            Typical reply time: within 24 hours.</p>
+                    </div>
+
+                    <div>
+                        <form id="contact-form" class="contact-form" novalidate>
+                            <input type="text" name="name" placeholder="Your name" required>
+                            <input type="email" name="email" placeholder="Your email" required>
+                            <textarea name="message" placeholder="How can we help you?" required></textarea>
+                            <button type="submit">Send message</button>
+                            <div id="contact-success" style="display:none;margin-top:10px;padding:10px;background:rgba(22,91,51,0.12);border:1px solid rgba(22,91,51,0.25);border-radius:8px;color:#bff0c7;">Thanks! Your message was sent (simulated).</div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://t.me/jc6190" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-discord"></i></a>
+            </div>
+            <p class="footer-text">&copy; 2025 DigitalSanta | Developer by - Pixel | Merry Christmas & Happy New Year!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript to generate random snowflakes
+        const snowContainer = document.getElementById('snow-container');
+
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            // Random horizontal position
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            
+            // Random size
+            const size = Math.random() * 5 + 2 + 'px'; // 2px to 7px
+            snowflake.style.width = size;
+            snowflake.style.height = size;
+            
+            // Random animation duration
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's'; // 2s to 5s
+            
+            snowContainer.appendChild(snowflake);
+
+            // Remove snowflake after animation ends to keep DOM clean
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+
+        // Create a snowflake every 100ms
+        setInterval(createSnowflake, 100);
+
+        // Contact form handling (client-side simulation)
+        (function(){
+            const form = document.getElementById('contact-form');
+            const success = document.getElementById('contact-success');
+            if (!form) return;
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                const name = form.querySelector('input[name="name"]').value.trim();
+                const email = form.querySelector('input[name="email"]').value.trim();
+                const message = form.querySelector('textarea[name="message"]').value.trim();
+
+                if (!name || !email || !message) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+
+                const emailRe = /^\S+@\S+\.\S+$/;
+                if (!emailRe.test(email)) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+
+                // Simulate sending
+                form.reset();
+                success.style.display = 'block';
+                success.textContent = `Thanks, ${name}! Your message was sent (simulated). We'll reply shortly.`;
+
+                setTimeout(() => { success.style.display = 'none'; }, 6000);
+            });
+        })();
+    </script>
+</body>
+</html>
